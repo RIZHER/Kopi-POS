@@ -15,9 +15,9 @@ class CategoryServiceImplement implements CategoryServiceInterface
         $this->categoryRepo = $categoryRepo;
     }
 
-    public function getCategoryList($perPage = 10)
+    public function getCategoryList($perPage = 10, $search = null)
     {
-        return $this->categoryRepo->getAll($perPage);
+        return $this->categoryRepo->getAll($perPage, $search);
     }
 
     public function getCategoryById($id)

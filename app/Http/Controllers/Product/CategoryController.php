@@ -23,10 +23,14 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = $this->categoryService->getCategoryList($request->per_page ?? 10);
+        $categories = $this->categoryService->getCategoryList(
+            $request->per_page ?? 10,
+            $request->search,
+        );
 
         return Inertia::render('Product/Category/Index', [
-            'categories' => $categories
+            'categories' => $categories,
+            'filters' => $request->only(['search', 'per_page']),
         ]);
     }
 

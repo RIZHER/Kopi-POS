@@ -22,9 +22,9 @@ class UserServiceImplement implements UserServiceInterface
     }
 
     // Fungsi untuk mengambil semua data user dari repository
-    public function getAllUsers($perPage=10)
+    public function getAllUsers($perPage = 10, $search = null)
     {
-        return $this->userRepo->getAll($perPage);
+        return $this->userRepo->getAll($perPage, $search);
     }
 
     // Fungsi untuk mengambil user dengan id tertentu dari repository

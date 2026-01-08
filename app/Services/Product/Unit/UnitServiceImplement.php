@@ -14,9 +14,9 @@ class UnitServiceImplement implements UnitServiceInterface
         $this->unitRepo = $unitRepo;
     }
 
-    public function getUnitList($perPage = 10)
+    public function getUnitList($perPage = 10, $search = null)
     {
-        return $this->unitRepo->getAll($perPage);
+        return $this->unitRepo->getAll($perPage, $search);
     }
 
     public function getUnitById($id)

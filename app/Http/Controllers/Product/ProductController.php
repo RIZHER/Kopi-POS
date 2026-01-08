@@ -24,7 +24,7 @@ class ProductController extends Controller
     {
         return Inertia::render('Product/Item/Index', [
             'products' => $this->productService->getProductList(
-                $request->per_page ?? 100,
+                $request->per_page ?? 10,
                 $request->search,
                 $request->category
             ),

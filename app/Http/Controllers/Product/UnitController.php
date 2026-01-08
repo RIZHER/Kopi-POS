@@ -18,10 +18,14 @@ class UnitController extends Controller
 
     public function index(Request $request)
     {
-        $units = $this->unitService->getUnitList($request->per_page ?? 10);
+        $units = $this->unitService->getUnitList(
+            $request->per_page ?? 10,
+            $request->search,
+        );
 
         return Inertia::render('Product/Unit/Index', [
-            'units' => $units
+            'units' => $units,
+            'filters' => $request->only(['search', 'per_page']),
         ]);
     }
 

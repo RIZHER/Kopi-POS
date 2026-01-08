@@ -20,8 +20,11 @@ class ProductRepositoryImplement implements ProductRepositoryInterface
             );
 
         if ($search) {
-            $query->where('products.name', 'like', "%{$search}%")
-                  ->orWhere('products.barcode', 'like', "%{$search}%");
+            $query->where(function($q) use ($search) {
+                $q->where('products.name', 'like', "%{$search}%")
+                ->orWhere('products.barcode', 'like', "%{$search}%")
+                ->orWhere('categories.name', 'like', "%{$search}%");
+            });
         }
 
         if ($category) {

@@ -18,9 +18,12 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        $perPage = $request->input('per_page', 10);
+        // $perPage = $request->input('per_page', 10);
 
-        $users = $this->userService->getAllUsers($perPage);
+        $users = $this->userService->getAllUsers(
+                $request->per_page ?? 10,
+                $request->search,
+            );
 
         return Inertia::render('User/Index', [
             'users' => $users

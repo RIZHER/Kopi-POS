@@ -1,9 +1,10 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, useForm, router, Link } from "@inertiajs/react";
-import { Users , Pencil, Trash2, UserPlus, } from "lucide-react";
+import { Users, Pencil, Trash2, UserPlus, Search } from "lucide-react";
 import { useState } from "react";
 import CreateUserForm from "./Partials/CreateUserForm";
 import EditUserForm from "./Partials/EditUserForm";
+import { Input } from "@/components/ui/input";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -43,11 +44,12 @@ import { toast } from "sonner";
 import coffeeImg from "@/assets/coffee-img.jpg";
 import bgLogin from "@/assets/bg-login.jpg";
 
-export default function Index({ auth, users }) {
+export default function Index({ auth, users, filters }) {
     const [openCreate, setOpenCreate] = useState(false);
     const { delete: destroy } = useForm();
     const [openEdit, setOpenEdit] = useState(false);
     const [selectedUser, setSelectedUser] = useState(null);
+    const [search, setSearch] = useState(filters?.search || "");
 
     const handleDelete = (id) => {
         destroy(route("users.destroy", id), {
@@ -68,11 +70,29 @@ export default function Index({ auth, users }) {
         setOpenEdit(true);
     };
 
+    const handleSearch = (e) => {
+        e.preventDefault();
+        router.get(
+            route("users.index"),
+            {
+                search: search,
+                per_page: filters?.per_page || 10,
+            },
+            { preserveState: true }
+        );
+    };
+
     const handlePerPageChange = (value) => {
         router.get(
             route("users.index"),
-            { per_page: value },
-            { preserveState: true, preserveScroll: true }
+            {
+                search: filters?.search || "",
+                per_page: value,
+            },
+            {
+                preserveState: true,
+                preserveScroll: true,
+            }
         );
     };
 
@@ -136,13 +156,29 @@ export default function Index({ auth, users }) {
                                             Anda.
                                         </CardDescription>
                                     </div>
-                                    <Button
-                                        className="bg-green-600 hover:bg-green-900 text-white"
-                                        onClick={() => setOpenCreate(true)}
-                                    >
-                                        <UserPlus className="h-4 w-4" />
-                                        Tambah User
-                                    </Button>
+                                    <div className="flex flex-row gap-2">
+                                        <form
+                                            onSubmit={handleSearch}
+                                            className="relative w-full md:w-96"
+                                        >
+                                            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                                            <Input
+                                                placeholder="Cari nama atau email..."
+                                                className="pl-8"
+                                                value={search}
+                                                onChange={(e) =>
+                                                    setSearch(e.target.value)
+                                                }
+                                            />
+                                        </form>
+                                        <Button
+                                            className="bg-green-600 hover:bg-green-900 text-white"
+                                            onClick={() => setOpenCreate(true)}
+                                        >
+                                            <UserPlus className="h-4 w-4" />
+                                            Tambah User
+                                        </Button>
+                                    </div>
                                 </div>
                             </Card>
                         </CardHeader>
@@ -152,7 +188,7 @@ export default function Index({ auth, users }) {
                                     <TableHeader className="">
                                         <TableRow>
                                             <TableHead className="font-bold text-base bg-coffee-900 text-white rounded-tl-sm pl-5 md:pl-10">
-                                                ID
+                                                No
                                             </TableHead>
                                             <TableHead className="font-bold text-base bg-coffee-900 text-white">
                                                 Nama
@@ -167,10 +203,10 @@ export default function Index({ auth, users }) {
                                     </TableHeader>
                                     <TableBody>
                                         {users.data.length > 0 ? (
-                                            users.data.map((user) => (
+                                            users.data.map((user, index) => (
                                                 <TableRow key={user.id}>
                                                     <TableCell className="font-medium pl-5 md:pl-10">
-                                                        {user.id}
+                                                        {users.from + index}
                                                     </TableCell>
                                                     <TableCell>
                                                         {user.name}
